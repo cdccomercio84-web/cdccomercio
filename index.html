@@ -1839,6 +1839,20 @@
             }
         }
 
+        const SHIPPING_STATUS_PT = {
+            pending: 'Etiqueta sendo preparada pelo vendedor.',
+            released: 'Etiqueta emitida. O pacote será postado em breve.',
+            posted: 'Pacote postado e a caminho.',
+            delivered: 'Pacote entregue.',
+            canceled: 'Envio cancelado. Fale com a loja.'
+        };
+
+        // Só aceita o link de rastreio da SuperFrete
+        function safeTrackingUrl(u) {
+            u = String(u || '');
+            return /^https:\/\/rastreio\.superfrete\.com\/#\/tracking\/[A-Za-z0-9_.%-]+$/.test(u) ? u : '';
+        }
+
         const ORDER_STATUS_PT = {
             PENDING: 'Aguardando pagamento', PAID: 'Pago', SHIPPED: 'Enviado', DELIVERED: 'Entregue',
             CANCELLED: 'Cancelado', REFUNDED: 'Reembolsado', FAILED: 'Não concluído'
@@ -1847,8 +1861,9 @@
         function getOrderProgressSteps(order) {
             const statusUpper = String(order.status || "").toUpperCase();
             const isPaid = ["PAID", "PAGO", "APPROVED", "SHIPPED", "DELIVERED"].includes(statusUpper);
-            const hasTracking = Boolean(order.tracking_code);
-            const isDelivered = statusUpper === "DELIVERED" || statusUpper === "ENTREGUE";
+            const shipSt = String(order.shipping_status || "");
+            const hasTracking = Boolean(order.tracking_code) || ["posted", "delivered"].includes(shipSt);
+            const isDelivered = statusUpper === "DELIVERED" || statusUpper === "ENTREGUE" || shipSt === "delivered";
 
             return [
                 { label: "Pedido recebido", done: true },
@@ -1905,6 +1920,8 @@
                     `;
 
                     const timelineContainerId = `correiosTimeline_${Number(order.id) || idx}`;
+                    const trackUrl = safeTrackingUrl(order.tracking_url);
+                    const shipMsg = SHIPPING_STATUS_PT[order.shipping_status] || '';
 
                     return `
                         <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm space-y-2.5 text-xs">
@@ -1925,7 +1942,20 @@
                                 <span class="text-gray-500">Data: ${new Date(order.created_at).toLocaleDateString('pt-BR')}</span>
                                 <span class="font-black text-navy-900">Total: R$ ${(order.total_amount || 0).toFixed(2).replace('.', ',')}</span>
                             </div>
-                            ${order.tracking_code ? `
+                            ${trackUrl ? `
+                                <div class="mt-2 p-3 bg-blue-50/60 border border-blue-200 rounded-xl space-y-2">
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <div>
+                                            <span class="block font-bold text-blue-900">📦 Entrega${order.shipping_service ? ' · ' + esc(order.shipping_service) : ''}</span>
+                                            ${shipMsg ? `<span class="block text-[11px] text-blue-800">${esc(shipMsg)}</span>` : ''}
+                                            ${order.tracking_code ? `<span class="block text-[11px] text-gray-600">Código de rastreio: <span class="font-mono text-blue-700 font-semibold">${esc(safeCode(order.tracking_code))}</span></span>` : ''}
+                                        </div>
+                                        <a href="${trackUrl}" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition">
+                                            Acompanhar entrega
+                                        </a>
+                                    </div>
+                                </div>
+                            ` : order.tracking_code ? `
                                 <div class="mt-2 p-3 bg-blue-50/60 border border-blue-200 rounded-xl space-y-2">
                                     <div class="flex items-center justify-between gap-2 flex-wrap">
                                         <div>
@@ -1954,7 +1984,7 @@
 
                 // Consulta automaticamente os eventos dos Correios para pedidos com código de rastreio
                 ordersData.forEach((order, idx) => {
-                    if (order.tracking_code) {
+                    if (order.tracking_code && !safeTrackingUrl(order.tracking_url)) {
                         fetchCorreiosTimeline(order.tracking_code, `correiosTimeline_${Number(order.id) || idx}`);
                     }
                 });
@@ -2526,6 +2556,7 @@
                         paymentMethod: paymentMethod,
                         cep: cep,
                         address: enderecoCompleto,
+                        addressParts: { street: rua, number: numero, complement: complemento, district: bairro, city: cidade, state: uf },
                         shippingService: selectedShipping,
                         couponCode: couponCode
                     })

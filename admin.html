@@ -528,19 +528,44 @@
                             <h3 class="text-sm font-black text-navy-900 border-b pb-2 flex items-center gap-2"><i class="fas fa-cog text-blue-600"></i> Configurações de Frete</h3>
                             <form onsubmit="salvarConfigAdmin(event)" class="space-y-3">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Calcular frete pelos Correios?</label>
-                                        <select id="cfgUseCorreios" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"><option value="false">Não (usar valores fixos de R$ 12,00 / R$ 24,50)</option><option value="true">Sim (PAC e SEDEX pelo peso e medidas)</option></select></div>
+                                    <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Como calcular o frete?</label>
+                                        <select id="cfgUseCorreios" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"><option value="false">Valores fixos (R$ 12,00 / R$ 24,50)</option><option value="superfrete">SuperFrete (Correios com desconto, sem contrato)</option><option value="true">Correios com contrato próprio</option></select></div>
                                     <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">CEP de origem (de onde você posta)</label><input type="text" inputmode="numeric" id="cfgOriginCep" maxlength="9" placeholder="00000-000" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
                                     <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Oferecer PAC?</label><select id="cfgPacEnabled" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"><option value="true">Sim</option><option value="false">Não</option></select></div>
+                                    <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Oferecer Mini Envios? (só SuperFrete)</label><select id="cfgMiniEnabled" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"><option value="false">Não</option><option value="true">Sim (itens pequenos e leves, até 300 g)</option></select></div>
                                     <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Oferecer SEDEX?</label><select id="cfgSedexEnabled" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"><option value="true">Sim</option><option value="false">Não</option></select></div>
-                                    <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Código do serviço PAC (contrato)</label><input type="text" id="cfgPacCode" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
-                                    <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Código do serviço SEDEX (contrato)</label><input type="text" id="cfgSedexCode" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
+                                    <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Código do serviço PAC (só contrato próprio)</label><input type="text" id="cfgPacCode" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
+                                    <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Código do serviço SEDEX (só contrato próprio)</label><input type="text" id="cfgSedexCode" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
                                     <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Dias para separar e postar</label><input type="number" min="0" max="30" id="cfgHandlingDays" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
                                     <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Frete grátis acima de (R$) — opcional</label><input type="text" inputmode="decimal" id="cfgFreeMin" placeholder="Vazio = desligado" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
                                 </div>
-                                <p class="text-[10px] text-gray-500">Se os Correios não responderem, ou algum produto estiver sem peso/medidas, o site usa automaticamente os valores fixos (R$ 12,00 para CEPs 72/73 e R$ 24,50 para o resto), então o cliente nunca fica sem frete.</p>
+                                <div class="border-t pt-3 space-y-2">
+                                    <p class="text-[11px] font-bold text-gray-800"><i class="fas fa-store text-blue-600 mr-1"></i> Remetente (sai impresso na etiqueta da SuperFrete)</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div class="sm:col-span-2"><label class="block text-[11px] font-semibold text-gray-700 mb-1">Nome do remetente</label><input type="text" id="cfgSenderName" maxlength="100" placeholder="CDC Comércio Online" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
+                                        <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Rua / Avenida</label><input type="text" id="cfgSenderAddress" maxlength="150" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Número</label><input type="text" id="cfgSenderNumber" maxlength="20" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
+                                            <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Complemento</label><input type="text" id="cfgSenderComplement" maxlength="80" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
+                                        </div>
+                                        <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">Bairro</label><input type="text" id="cfgSenderDistrict" maxlength="80" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <div class="col-span-2"><label class="block text-[11px] font-semibold text-gray-700 mb-1">Cidade</label><input type="text" id="cfgSenderCity" maxlength="80" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none"></div>
+                                            <div><label class="block text-[11px] font-semibold text-gray-700 mb-1">UF</label><input type="text" id="cfgSenderState" maxlength="2" placeholder="DF" class="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none uppercase"></div>
+                                        </div>
+                                    </div>
+                                    <p class="text-[10px] text-gray-500">O CEP do remetente é o "CEP de origem" acima.</p>
+                                </div>
+                                <p class="text-[10px] text-gray-500">Se a SuperFrete ou os Correios não responderem, ou algum produto estiver sem peso/medidas, o site usa automaticamente os valores fixos (R$ 12,00 para CEPs 72/73 e R$ 24,50 para o resto), então o cliente nunca fica sem frete.</p>
                                 <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-5 rounded-xl transition shadow"><i class="fas fa-save mr-1"></i> Salvar Configurações</button>
                             </form>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm space-y-3">
+                            <h3 class="text-sm font-black text-navy-900 border-b pb-2 flex items-center gap-2"><i class="fas fa-truck text-blue-600"></i> Testar conexão com a SuperFrete</h3>
+                            <p class="text-[11px] text-gray-600">Confere se o token da SuperFrete (segredo SUPERFRETE_TOKEN no Supabase) está cadastrado e funcionando. Não mostra o token.</p>
+                            <button type="button" onclick="testarSuperfrete()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 px-5 rounded-xl transition shadow"><i class="fas fa-plug mr-1"></i> Testar agora</button>
+                            <div id="superfreteTestResult" class="text-xs space-y-1.5"></div>
                         </div>
 
                         <div class="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm space-y-3">
@@ -947,6 +972,7 @@
                             <div class="sm:col-span-2"><strong>Entrega:</strong> ${esc(order.shipping_address || 'Não informado')} <span class="text-gray-400">(${esc(order.shipping_service || '—')})</span></div>
                             <div class="sm:col-span-2"><strong>Itens:</strong><div class="mt-1">${itemsHtml}</div></div>
                         </div>
+                        ${superfreteOrderHtml(order)}
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t">
                             <span class="font-black text-navy-900">Total: ${brl(order.total_amount)} <span class="font-normal text-[10px] text-gray-400">${extras}</span></span>
                             <div class="flex items-center gap-2 w-full sm:w-auto">
@@ -1146,7 +1172,15 @@
         async function carregarConfigAdmin() {
             const { data, error } = await supabaseClient.from('store_settings').select('*').eq('id', 1).maybeSingle();
             if (error || !data) { console.error(error); return; }
-            document.getElementById('cfgUseCorreios').value = String(!!data.use_correios);
+            document.getElementById('cfgUseCorreios').value = data.use_superfrete ? 'superfrete' : String(!!data.use_correios);
+            document.getElementById('cfgMiniEnabled').value = String(!!data.mini_enabled);
+            document.getElementById('cfgSenderName').value = data.sender_name || '';
+            document.getElementById('cfgSenderAddress').value = data.sender_address || '';
+            document.getElementById('cfgSenderNumber').value = data.sender_number || '';
+            document.getElementById('cfgSenderComplement').value = data.sender_complement || '';
+            document.getElementById('cfgSenderDistrict').value = data.sender_district || '';
+            document.getElementById('cfgSenderCity').value = data.sender_city || '';
+            document.getElementById('cfgSenderState').value = data.sender_state || '';
             document.getElementById('cfgOriginCep').value = data.origin_cep || '';
             document.getElementById('cfgPacEnabled').value = String(!!data.pac_enabled);
             document.getElementById('cfgSedexEnabled').value = String(!!data.sedex_enabled);
@@ -1187,16 +1221,102 @@
             } catch (e) { console.error(e); box.innerHTML = '<p class="text-red-600">Erro de conexão ao testar.</p>'; }
         }
 
+        async function chamarSuperfrete(payload) {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) return { success: false, error: 'Faça login novamente.' };
+            try {
+                const r = await fetch(`${supabaseUrl}/functions/v1/superfrete-shipment`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', apikey: supabaseKey, Authorization: `Bearer ${session.access_token}` },
+                    body: JSON.stringify(payload)
+                });
+                return await r.json();
+            } catch (e) { console.error(e); return { success: false, error: 'Erro de conexão com o servidor.' }; }
+        }
+
+        async function testarSuperfrete() {
+            const box = document.getElementById('superfreteTestResult');
+            box.innerHTML = '<p class="text-gray-500"><i class="fas fa-spinner fa-spin"></i> Testando...</p>';
+            const d = await chamarSuperfrete({ action: 'check' });
+            if (!d.success) { box.innerHTML = `<p class="text-red-600">${esc(d.error || 'Falha no teste.')}</p>`; return; }
+            if (!d.token) { box.innerHTML = `<div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg">${esc(d.message)}</div>`; return; }
+            const u = d.user || {};
+            box.innerHTML = `<div class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg"><span class="text-emerald-700 font-bold">Conectado!</span>`
+                + (u.name ? `<br>Conta: ${esc(u.name)}` : '') + (u.email ? ` · ${esc(u.email)}` : '')
+                + (u.balance != null ? `<br>Saldo na SuperFrete: ${brl(u.balance)}` : '') + '</div>';
+        }
+
+        const SF_STATUS = { pending: 'Etiqueta no carrinho (falta pagar)', released: 'Etiqueta paga, aguardando postagem', posted: 'Postado', delivered: 'Entregue', canceled: 'Cancelada' };
+        const SF_SERVICES = { 1: 'PAC', 2: 'SEDEX', 17: 'Mini Envios' };
+
+        function superfreteOrderHtml(order) {
+            const oid = Number(order.id);
+            if (order.superfrete_order_id) {
+                const st = order.superfrete_status || 'pending';
+                return `
+                    <div class="flex flex-wrap items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg p-2">
+                        <span class="text-[11px] text-blue-900"><i class="fas fa-truck mr-1"></i><b>SuperFrete:</b> ${esc(SF_STATUS[st] || st)}</span>
+                        ${st === 'pending' ? `<button onclick="acaoSuperfrete(${oid}, 'emit')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">Pagar com saldo</button>` : ''}
+                        ${['released', 'posted'].includes(st) ? `<button onclick="acaoSuperfrete(${oid}, 'print')" class="bg-gray-700 hover:bg-gray-800 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]"><i class="fas fa-print mr-1"></i>Imprimir etiqueta</button>` : ''}
+                        <button onclick="acaoSuperfrete(${oid}, 'sync')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]"><i class="fas fa-sync-alt mr-1"></i>Atualizar envio</button>
+                        <a href="https://web.superfrete.com/#/minhas-etiquetas" target="_blank" rel="noopener" class="text-[11px] text-blue-700 underline">Abrir na SuperFrete</a>
+                    </div>`;
+            }
+            if (order.status !== 'PAID') return '';
+            const sid = [1, 2, 17].includes(Number(order.shipping_service_id)) ? Number(order.shipping_service_id) : 1;
+            const opts = Object.entries(SF_SERVICES).map(([k, v]) => `<option value="${k}" ${Number(k) === sid ? 'selected' : ''}>${v}</option>`).join('');
+            return `
+                <div class="flex flex-wrap items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg p-2">
+                    <span class="text-[11px] text-blue-900"><i class="fas fa-truck mr-1"></i><b>SuperFrete:</b></span>
+                    <select id="sfService_${oid}" class="px-2 py-1 text-[11px] bg-white border border-gray-300 rounded-lg outline-none">${opts}</select>
+                    <button onclick="acaoSuperfrete(${oid}, 'create')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]"><i class="fas fa-tag mr-1"></i>Gerar etiqueta</button>
+                </div>`;
+        }
+
+        async function acaoSuperfrete(orderId, action) {
+            const payload = { action, orderId };
+            if (action === 'create') {
+                payload.service = Number(document.getElementById(`sfService_${orderId}`)?.value) || 1;
+                if (!confirm(`Criar a etiqueta (${SF_SERVICES[payload.service]}) do pedido #${orderId} na SuperFrete?\n\nEla fica no carrinho da SuperFrete e só é cobrada quando você pagar.`)) return;
+            }
+            if (action === 'emit' && !confirm(`Pagar a etiqueta do pedido #${orderId} com o saldo da sua conta na SuperFrete?\n\nO valor sai do saldo da SuperFrete. Sem saldo, pague pelo site da SuperFrete.`)) return;
+            showNotification('Falando com a SuperFrete...');
+            const d = await chamarSuperfrete(payload);
+            if (!d.success) { alert(d.error || 'Não foi possível concluir.'); carregarPedidosAdmin(); return; }
+            if (action === 'print') { window.open(d.url, '_blank', 'noopener'); return; }
+            if (action === 'create') showNotification(`Etiqueta ${d.service} criada${d.price ? ' (' + brl(d.price) + ')' : ''}. Agora pague para liberar a impressão.`);
+            else showNotification(`Envio atualizado: ${SF_STATUS[d.superfrete_status] || d.superfrete_status || 'ok'}`);
+            if (d.becameShipped && confirm('O pedido foi postado. Enviar e-mail avisando o cliente?')) {
+                const ok = await enviarEmailPedido(orderId, 'shipped');
+                showNotification(ok ? 'E-mail enviado ao cliente!' : 'Não foi possível enviar o e-mail (serviço de e-mail ainda não configurado ou cliente sem e-mail).');
+            }
+            carregarPedidosAdmin();
+        }
+
         async function salvarConfigAdmin(e) {
             e.preventDefault();
-            const useCorreios = document.getElementById('cfgUseCorreios').value === 'true';
+            const freightMode = document.getElementById('cfgUseCorreios').value;
+            const useCorreios = freightMode === 'true';
+            const useSuperfrete = freightMode === 'superfrete';
             const cep = document.getElementById('cfgOriginCep').value.replace(/\D/g, '');
-            if (useCorreios && cep.length !== 8) { alert("Para calcular pelos Correios, informe o CEP de origem com 8 números."); return; }
+            if ((useCorreios || useSuperfrete) && cep.length !== 8) { alert("Para calcular o frete pelo peso e medidas, informe o CEP de origem com 8 números."); return; }
+            const senderState = document.getElementById('cfgSenderState').value.trim().toUpperCase();
+            if (senderState && !/^[A-Z]{2}$/.test(senderState)) { alert("UF do remetente inválida (use 2 letras, ex.: DF)."); return; }
+            const val = id => document.getElementById(id).value.trim() || null;
             const freeMinRaw = document.getElementById('cfgFreeMin').value.replace(',', '.').trim();
             const freeMin = freeMinRaw ? parseFloat(freeMinRaw) : null;
             if (freeMinRaw && !(freeMin > 0)) { alert("Valor de frete grátis inválido."); return; }
             const { error } = await supabaseClient.from('store_settings').update({
                 use_correios: useCorreios,
+                use_superfrete: useSuperfrete,
+                mini_enabled: document.getElementById('cfgMiniEnabled').value === 'true',
+                sender_name: val('cfgSenderName'),
+                sender_address: val('cfgSenderAddress'),
+                sender_number: val('cfgSenderNumber'),
+                sender_complement: val('cfgSenderComplement'),
+                sender_district: val('cfgSenderDistrict'),
+                sender_city: val('cfgSenderCity'),
+                sender_state: senderState || null,
                 origin_cep: cep || null,
                 pac_enabled: document.getElementById('cfgPacEnabled').value === 'true',
                 sedex_enabled: document.getElementById('cfgSedexEnabled').value === 'true',
