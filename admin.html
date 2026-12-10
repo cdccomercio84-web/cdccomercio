@@ -502,12 +502,34 @@
                     <div id="adminSectionAdmins" class="space-y-6 hidden">
                         <div class="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm space-y-4">
                             <h3 class="text-sm font-black text-navy-900 flex items-center gap-2 border-b pb-2"><i class="fas fa-user-shield text-blue-600"></i> Quem pode acessar este painel</h3>
-                            <form onsubmit="handleAddAdmin(event)" class="flex gap-2">
-                                <input type="email" id="newAdminEmail" required placeholder="e-mail do novo administrador" class="flex-grow px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none">
-                                <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 rounded-lg">Autorizar</button>
+                            <div id="adminSuperOnlyBox" class="space-y-4">
+                                <form onsubmit="handleAddAdmin(event)" class="space-y-2 bg-gray-50 border rounded-xl p-3">
+                                    <p class="text-[11px] font-bold text-gray-800"><i class="fas fa-user-plus text-emerald-600 mr-1"></i> Adicionar administrador</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <input type="email" id="newAdminEmail" required placeholder="e-mail da pessoa" autocomplete="off" class="px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none bg-white sm:col-span-1">
+                                        <input type="text" id="newAdminPassword" minlength="8" placeholder="senha inicial (opcional)" autocomplete="new-password" class="px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none bg-white">
+                                        <select id="newAdminRole" class="px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none bg-white">
+                                            <option value="admin">Administrador</option>
+                                            <option value="super">Super administrador</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-lg"><i class="fas fa-check mr-1"></i> Adicionar e liberar acesso</button>
+                                    <p class="text-[10px] text-gray-500">Se a pessoa ainda não tem login, o login é criado na hora. Deixe a senha em branco para o sistema gerar uma senha forte. A senha aparece <b>uma única vez</b> para você repassar.</p>
+                                </form>
+                                <div id="adminNewCredentials" class="hidden"></div>
+                                <div id="adminAdminsList" class="space-y-2"></div>
+                                <p class="text-[10px] text-gray-500"><b>Super administrador</b>: acessa tudo e pode adicionar ou remover administradores. <b>Administrador</b>: acessa tudo, menos esta lista de administradores. Você não pode alterar nem remover o seu próprio acesso.</p>
+                            </div>
+                            <p id="adminNotSuperMsg" class="hidden text-xs text-gray-600 bg-amber-50 border border-amber-200 rounded-lg p-3">Só um super administrador pode adicionar ou remover administradores.</p>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm space-y-3">
+                            <h3 class="text-sm font-black text-navy-900 flex items-center gap-2 border-b pb-2"><i class="fas fa-key text-blue-600"></i> Trocar minha senha</h3>
+                            <form onsubmit="trocarMinhaSenha(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <input type="password" id="myNewPassword" required minlength="8" placeholder="nova senha (mín. 8 caracteres)" autocomplete="new-password" class="px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none">
+                                <input type="password" id="myNewPassword2" required minlength="8" placeholder="repita a nova senha" autocomplete="new-password" class="px-3 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg outline-none">
+                                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-lg">Salvar nova senha</button>
                             </form>
-                            <div id="adminAdminsList" class="space-y-2"></div>
-                            <p class="text-[10px] text-gray-500">Para a pessoa entrar, ela também precisa ter uma conta de login com este mesmo e-mail (criada no Supabase → Authentication → Users, com e-mail confirmado). Aqui você só define quem tem permissão. Você não pode remover o seu próprio acesso.</p>
                         </div>
                     </div>
 
@@ -835,7 +857,13 @@
             });
 
             if (error) {
-                alert("E-mail ou senha incorretos. Verifique seus dados no Supabase.");
+                alert("E-mail ou senha incorretos.");
+                return;
+            }
+            const { data: isAdmin } = await supabaseClient.rpc('is_admin');
+            if (isAdmin !== true) {
+                await supabaseClient.auth.signOut();
+                alert("Este login não tem permissão para acessar o painel. Peça a um super administrador para liberar o seu e-mail.");
                 return;
             }
 
@@ -1821,31 +1849,113 @@
         }
 
         // ===== Administradores =====
+        let currentAdminIsSuper = false;
+
+        async function chamarAdminUsers(payload) {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session) return { success: false, error: 'Faça login novamente.' };
+            try {
+                const r = await fetch(`${supabaseUrl}/functions/v1/admin-users`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', apikey: supabaseKey, Authorization: `Bearer ${session.access_token}` },
+                    body: JSON.stringify(payload)
+                });
+                return await r.json();
+            } catch (e) { console.error(e); return { success: false, error: 'Erro de conexão com o servidor.' }; }
+        }
+
         async function carregarAdminsAdmin() {
             const box = document.getElementById('adminAdminsList');
-            const { data, error } = await supabaseClient.from('admins').select('email').order('email');
-            if (error) { box.innerHTML = '<p class="text-xs text-red-500">Não foi possível carregar.</p>'; return; }
-            const me = (currentAdminEmail || '').toLowerCase();
-            box.innerHTML = data.map(a => `<div class="flex items-center justify-between p-2 bg-gray-50 border rounded-lg text-xs">
-                <span><i class="fas fa-user-shield text-blue-600 mr-2"></i>${esc(a.email)}${a.email === me ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[9px] font-bold">VOCÊ</span>' : ''}</span>
-                ${a.email === me ? '' : `<button onclick="removeAdminAccess('${esc(a.email)}')" class="text-red-500 hover:bg-red-50 p-1.5 rounded" title="Remover acesso"><i class="fas fa-user-minus"></i></button>`}
-            </div>`).join('');
+            const { data: isSuper } = await supabaseClient.rpc('is_super_admin');
+            currentAdminIsSuper = isSuper === true;
+            document.getElementById('adminSuperOnlyBox').classList.toggle('hidden', !currentAdminIsSuper);
+            document.getElementById('adminNotSuperMsg').classList.toggle('hidden', currentAdminIsSuper);
+            if (!currentAdminIsSuper) return;
+            box.innerHTML = '<p class="text-xs text-gray-500"><i class="fas fa-spinner fa-spin"></i> Carregando...</p>';
+            const d = await chamarAdminUsers({ action: 'list' });
+            if (!d.success) { box.innerHTML = `<p class="text-xs text-red-500">${esc(d.error || 'Não foi possível carregar.')}</p>`; return; }
+            box.innerHTML = d.admins.map(a => {
+                const badge = a.role === 'super'
+                    ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[9px] font-bold">SUPER ADMIN</span>'
+                    : '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[9px] font-bold">ADMIN</span>';
+                const login = !a.has_login ? '<span class="text-[10px] text-red-500">sem login</span>'
+                    : a.last_sign_in_at ? `<span class="text-[10px] text-gray-400">último acesso ${new Date(a.last_sign_in_at).toLocaleDateString('pt-BR')}</span>`
+                    : '<span class="text-[10px] text-amber-600">ainda não entrou</span>';
+                const actions = a.me ? '' : `
+                    <select onchange="mudarPapelAdmin('${esc(a.email)}', this.value)" class="px-2 py-1 text-[11px] bg-white border border-gray-300 rounded-lg outline-none" title="Nível de acesso">
+                        <option value="admin" ${a.role === 'admin' ? 'selected' : ''}>Administrador</option>
+                        <option value="super" ${a.role === 'super' ? 'selected' : ''}>Super administrador</option>
+                    </select>
+                    <button onclick="removeAdminAccess('${esc(a.email)}')" class="text-red-500 hover:bg-red-50 p-1.5 rounded" title="Remover acesso"><i class="fas fa-user-minus"></i></button>`;
+                return `<div class="flex flex-wrap items-center justify-between gap-2 p-2 bg-gray-50 border rounded-lg text-xs">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5"><i class="fas fa-user-shield text-blue-600"></i><span class="break-all">${esc(a.email)}</span> ${badge}${a.me ? ' <span class="px-1.5 py-0.5 rounded bg-gray-200 text-gray-700 text-[9px] font-bold">VOCÊ</span>' : ''}</div>
+                        <div class="ml-5">${login}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5">${actions}</div>
+                </div>`;
+            }).join('');
         }
 
         async function handleAddAdmin(e) {
             e.preventDefault();
             const email = document.getElementById('newAdminEmail').value.trim().toLowerCase();
-            if (!confirm(`Dar acesso total ao painel para ${email}?`)) return;
-            const { error } = await supabaseClient.from('admins').insert([{ email }]);
-            if (error) { console.error(error); alert(error.code === '23505' ? 'Esse e-mail já é administrador.' : 'Não foi possível autorizar.'); return; }
-            e.target.reset(); showNotification('Administrador autorizado!'); carregarAdminsAdmin();
+            const password = document.getElementById('newAdminPassword').value;
+            const role = document.getElementById('newAdminRole').value;
+            const nivel = role === 'super' ? 'SUPER ADMINISTRADOR (acesso total, inclusive para gerenciar administradores)' : 'ADMINISTRADOR';
+            if (!confirm(`Dar acesso ao painel para ${email} como ${nivel}?`)) return;
+            showNotification('Criando acesso...');
+            const d = await chamarAdminUsers({ action: 'add', email, password, role });
+            if (!d.success) { alert(d.error || 'Não foi possível adicionar.'); return; }
+            e.target.reset();
+            const box = document.getElementById('adminNewCredentials');
+            const link = `${location.origin}${location.pathname}`;
+            box.innerHTML = `<div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs space-y-1.5">
+                <p class="font-bold text-emerald-800"><i class="fas fa-check-circle mr-1"></i> Acesso liberado para ${esc(d.email)}</p>
+                ${d.password ? `<p>Envie para a pessoa:</p>
+                <div class="bg-white border rounded-lg p-2 font-mono text-[11px] select-all" id="adminCredText">Painel: ${esc(link)}<br>E-mail: ${esc(d.email)}<br>Senha: ${esc(d.password)}</div>
+                <button type="button" onclick="copiarCredenciais()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1 rounded-lg text-[11px]"><i class="fas fa-copy mr-1"></i> Copiar</button>
+                <p class="text-[10px] text-gray-600">Esta senha não aparece de novo. Peça para a pessoa trocar em "Trocar minha senha" depois do primeiro acesso.</p>`
+                : `<p>${esc(d.message || '')}</p>`}
+                <button type="button" onclick="document.getElementById('adminNewCredentials').classList.add('hidden')" class="text-[10px] text-gray-500 underline">Fechar</button>
+            </div>`;
+            box.classList.remove('hidden');
+            showNotification('Administrador adicionado!');
+            carregarAdminsAdmin();
+        }
+
+        function copiarCredenciais() {
+            const el = document.getElementById('adminCredText');
+            if (!el) return;
+            const text = el.innerText;
+            navigator.clipboard.writeText(text).then(() => showNotification('Copiado!')).catch(() => alert('Selecione o texto e copie manualmente.'));
+        }
+
+        async function mudarPapelAdmin(email, role) {
+            const nivel = role === 'super' ? 'Super administrador' : 'Administrador';
+            if (!confirm(`Mudar ${email} para ${nivel}?`)) { carregarAdminsAdmin(); return; }
+            const d = await chamarAdminUsers({ action: 'set_role', email, role });
+            if (!d.success) alert(d.error || 'Não foi possível alterar.'); else showNotification('Nível de acesso alterado.');
+            carregarAdminsAdmin();
         }
 
         async function removeAdminAccess(email) {
-            if (!confirm(`Remover o acesso de ${email}?`)) return;
-            const { error } = await supabaseClient.from('admins').delete().eq('email', email);
-            if (error) alert('Não foi possível remover.'); else showNotification('Acesso removido.');
+            if (!confirm(`Remover o acesso de ${email} ao painel?\n\nO login da pessoa continua existindo, mas ela não entra mais no painel.`)) return;
+            const d = await chamarAdminUsers({ action: 'remove', email });
+            if (!d.success) alert(d.error || 'Não foi possível remover.'); else showNotification('Acesso removido.');
             carregarAdminsAdmin();
+        }
+
+        async function trocarMinhaSenha(e) {
+            e.preventDefault();
+            const p1 = document.getElementById('myNewPassword').value;
+            const p2 = document.getElementById('myNewPassword2').value;
+            if (p1.length < 8) { alert('A senha precisa ter pelo menos 8 caracteres.'); return; }
+            if (p1 !== p2) { alert('As duas senhas não são iguais.'); return; }
+            const { error } = await supabaseClient.auth.updateUser({ password: p1 });
+            if (error) { console.error(error); alert('Não foi possível trocar a senha: ' + (error.message || '')); return; }
+            e.target.reset();
+            showNotification('Senha alterada!');
         }
 
         // ===== Histórico =====
