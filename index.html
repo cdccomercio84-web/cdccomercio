@@ -144,13 +144,14 @@
                 <div class="flex items-center gap-2 sm:gap-3">
                     
                     <!-- User Account Quick Link (Área do Comprador) -->
-                    <div id="userAccountBtn" class="hidden lg:flex items-center text-xs text-left gap-2 cursor-pointer hover:opacity-80 bg-blue-900/60 px-3 py-1.5 rounded-xl border border-blue-800" onclick="openCustomerArea()">
-                        <i class="fas fa-box-open text-xl text-emerald-400"></i>
-                        <div>
+                    <button type="button" id="userAccountBtn" class="flex flex-col sm:flex-row items-center text-xs text-left gap-0.5 sm:gap-2 cursor-pointer hover:opacity-80 bg-blue-900/60 px-2.5 py-1.5 sm:px-3 rounded-xl border border-blue-800 active:scale-95" onclick="openCustomerArea()" aria-label="Área do Comprador: acompanhe seu pedido">
+                        <i class="fas fa-box-open text-lg sm:text-xl text-emerald-400"></i>
+                        <span class="sm:hidden text-[9px] font-semibold text-white leading-none">Pedidos</span>
+                        <div class="hidden sm:block">
                             <span class="block text-gray-300">Acompanhe seu pedido</span>
                             <span class="font-semibold text-white">Área do Comprador</span>
                         </div>
-                    </div>
+                    </button>
 
                     <!-- Cart Icon with Badge -->
                     <button onclick="toggleCartModal(true)" class="relative flex items-center justify-center bg-[#081836] hover:bg-[#061229] p-2.5 rounded-xl transition shadow-inner border border-blue-900/50 active:scale-95">
@@ -163,6 +164,15 @@
                         </div>
                     </button>
                 </div>
+            </div>
+        </div>
+
+        <!-- Busca no celular/tablet -->
+        <div class="md:hidden px-3 pb-2.5">
+            <div class="relative">
+                <input type="search" id="searchInputMobile" oninput="handleSearchMobile()" placeholder="O que você precisa hoje?"
+                       class="w-full pl-9 pr-3 py-2 rounded-full text-gray-800 text-xs focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white placeholder-gray-400">
+                <i class="fas fa-search absolute left-3.5 top-2.5 text-gray-400 text-xs"></i>
             </div>
         </div>
 
@@ -199,14 +209,14 @@
         <div id="mainStorefrontView">
             
             <section id="heroBannerSection" class="w-full bg-black overflow-hidden relative group">
-                <div id="bannerContainer" class="relative w-full overflow-hidden aspect-[16/9] max-h-[220px] sm:max-h-[360px] md:max-h-[440px]">
+                <div id="bannerContainer" class="relative w-full overflow-hidden aspect-[2/1] sm:aspect-[5/2] lg:aspect-[3/1] max-h-[440px]">
                     <!-- Injetado via JS -->
                 </div>
 
-                <button onclick="prevBanner()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition opacity-0 group-hover:opacity-100 z-10">
+                <button onclick="prevBanner()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition opacity-70 md:opacity-0 group-hover:opacity-100 z-10" aria-label="Banner anterior">
                     <i class="fas fa-chevron-left text-xs"></i>
                 </button>
-                <button onclick="nextBanner()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition opacity-0 group-hover:opacity-100 z-10">
+                <button onclick="nextBanner()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white w-8 h-8 rounded-full flex items-center justify-center transition opacity-70 md:opacity-0 group-hover:opacity-100 z-10" aria-label="Próximo banner">
                     <i class="fas fa-chevron-right text-xs"></i>
                 </button>
 
@@ -305,12 +315,12 @@
         </div>
 
         <!-- PÁGINA DEDICADA DA ÁREA DO COMPRADOR (RASTREIO) -->
-        <div id="customerAreaView" class="hidden max-w-4xl mx-auto px-3 sm:px-6 py-8">
+        <div id="customerAreaView" class="hidden max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
             <button onclick="closeAllPages()" class="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 hover:text-navy-900 transition">
                 <i class="fas fa-arrow-left"></i> Voltar para a Loja
             </button>
 
-            <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-6 space-y-6">
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-4 sm:p-6 space-y-5 sm:space-y-6">
                 <div class="text-center space-y-1">
                     <div class="w-12 h-12 bg-blue-100 text-cdcHeader rounded-2xl flex items-center justify-center mx-auto text-xl">
                         <i class="fas fa-box-open"></i>
@@ -322,13 +332,13 @@
                 <form onsubmit="handleCustomerSearch(event)" class="space-y-4 max-w-md mx-auto bg-gray-50 p-4 rounded-xl border border-gray-200">
                     <div>
                         <label class="block text-[11px] font-semibold text-gray-700 mb-1">Seu Nome Completo</label>
-                        <input type="text" id="searchCustomerName" required placeholder="Ex: Maria Silva" 
-                               class="w-full px-3 py-2 text-xs bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-cdcHeader">
+                        <input type="text" id="searchCustomerName" required autocomplete="name" placeholder="Ex: Maria Silva" 
+                               class="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-cdcHeader">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-gray-700 mb-1">Seu CPF ou CNPJ (Apenas números)</label>
-                        <input type="text" id="searchCustomerCpf" required placeholder="Ex: 12345678900" 
-                               class="w-full px-3 py-2 text-xs bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-cdcHeader">
+                        <input type="text" id="searchCustomerCpf" required inputmode="numeric" autocomplete="off" placeholder="Ex: 12345678900" 
+                               class="w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-cdcHeader">
                     </div>
                     <button type="submit" class="w-full bg-cdcHeader hover:bg-cdcDark text-white font-bold text-xs py-2.5 rounded-xl transition shadow">
                         Consultar Meus Pedidos
@@ -1338,7 +1348,9 @@
 
             const { data: bans, error: errBans } = await supabaseClient
                 .from('banners')
-                .select('*');
+                .select('*')
+                .order('position', { ascending: true, nullsFirst: false })
+                .order('id', { ascending: true });
 
             if (bans) {
                 bannersData = bans;
@@ -1460,8 +1472,9 @@
             section.classList.remove('hidden');
 
             container.innerHTML = bannersData.map((b, idx) => `
-                <div class="banner-slide ${idx === 0 ? 'active' : ''} w-full h-full cursor-pointer" onclick="${b.link}">
-                    <img src="${b.image}" class="w-full h-full object-cover">
+                <div class="banner-slide ${idx === 0 ? 'active' : ''} w-full h-full cursor-pointer overflow-hidden" onclick="${b.link}">
+                    <img src="${esc(b.image)}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60">
+                    <img src="${esc(b.image)}" alt="Banner ${idx + 1}" class="relative w-full h-full object-contain">
                 </div>
             `).join('');
 
@@ -1541,9 +1554,16 @@
             applyFiltersAndSearch();
         }
 
+        function handleSearchMobile() {
+            document.getElementById('searchInput').value = document.getElementById('searchInputMobile').value;
+            handleSearch();
+        }
+
         function clearSearch() {
             searchQuery = '';
             document.getElementById('searchInput').value = '';
+            const mobileSearch = document.getElementById('searchInputMobile');
+            if (mobileSearch) mobileSearch.value = '';
             document.getElementById('clearSearchBtn').classList.add('hidden');
             applyFiltersAndSearch();
         }

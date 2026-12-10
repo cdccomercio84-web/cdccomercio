@@ -871,7 +871,8 @@
                 populateProductDropdowns();
             }
 
-            const { data: bans } = await supabaseClient.from('banners').select('*');
+            const { data: bans } = await supabaseClient.from('banners').select('*')
+                .order('position', { ascending: true, nullsFirst: false }).order('id', { ascending: true });
             if (bans) {
                 bannersData = bans;
             }
@@ -1341,7 +1342,7 @@
             document.getElementById('adminBannerCount').innerText = bannersData.length;
             
             if (adminBannersContainer) {
-                adminBannersContainer.innerHTML = bannersData.map(b => {
+                adminBannersContainer.innerHTML = bannersData.map((b, idx) => {
                     let displayTarget = '';
                     if (b.targetType === 'categoria') displayTarget = `<span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[9px] uppercase font-bold">Cat: ${esc(b.targetValue)}</span>`;
                     else if (b.targetType === 'produto') {
@@ -1350,14 +1351,19 @@
                     } else displayTarget = `<span class="bg-gray-200 text-gray-800 px-1.5 py-0.5 rounded text-[9px] uppercase font-bold">URL Externa</span>`;
 
                     return `
-                    <div class="draggable-item flex items-center gap-3 p-2 bg-gray-50 rounded-lg border text-xs cursor-move hover:border-amber-400 bg-white" draggable="true" data-id="${b.id}" data-type="banner">
-                        <i class="fas fa-grip-vertical text-gray-300 ml-1"></i>
-                        <img src="${esc(b.image)}" class="w-16 h-10 object-cover rounded shadow-sm">
+                    <div class="draggable-item flex items-center gap-2 sm:gap-3 p-2 bg-gray-50 rounded-lg border text-xs cursor-move hover:border-amber-400 bg-white" draggable="true" data-id="${b.id}" data-type="banner">
+                        <i class="fas fa-grip-vertical text-gray-300 ml-1 hidden sm:inline"></i>
+                        <span class="w-7 h-7 flex-shrink-0 rounded-full bg-cdcHeader text-white text-[11px] font-black flex items-center justify-center" title="Posição no site">${idx + 1}º</span>
+                        <img src="${esc(b.image)}" class="w-16 h-10 object-cover rounded shadow-sm flex-shrink-0">
                         <div class="flex-grow min-w-0 space-y-1">
                             <div>${displayTarget}</div>
                             <span class="text-[9px] text-gray-500 block">${formatDateBR(b.startDate)} até ${formatDateBR(b.endDate)}</span>
                         </div>
-                        <div class="flex items-center gap-2 pr-2" onclick="event.stopPropagation()">
+                        <div class="flex items-center gap-1 sm:gap-2 pr-1 sm:pr-2" onclick="event.stopPropagation()">
+                            <div class="flex flex-col">
+                                <button onclick="moverBanner(${b.id}, -1)" ${idx === 0 ? 'disabled' : ''} class="text-gray-500 hover:text-cdcHeader disabled:opacity-20 px-1 leading-none" title="Subir"><i class="fas fa-chevron-up text-[10px]"></i></button>
+                                <button onclick="moverBanner(${b.id}, 1)" ${idx === bannersData.length - 1 ? 'disabled' : ''} class="text-gray-500 hover:text-cdcHeader disabled:opacity-20 px-1 leading-none" title="Descer"><i class="fas fa-chevron-down text-[10px]"></i></button>
+                            </div>
                             <button onclick="openEditBannerModal(${b.id})" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded"><i class="fas fa-edit"></i></button>
                             <button onclick="removeAdminBanner(${b.id})" class="text-red-500 hover:bg-red-50 p-1.5 rounded"><i class="fas fa-trash-alt"></i></button>
                         </div>
@@ -1546,7 +1552,8 @@
                 image: document.getElementById('newBannerImgUrl').value.trim(), 
                 link: linkUrl, targetType, targetValue, 
                 startDate: document.getElementById('newBannerStartDate').value, 
-                endDate: document.getElementById('newBannerEndDate').value 
+                endDate: document.getElementById('newBannerEndDate').value,
+                position: bannersData.reduce((m, b) => Math.max(m, Number(b.position) || 0), 0) + 1
             };
 
             const { error } = await supabaseClient.from('banners').insert([newBanner]);
@@ -1912,6 +1919,32 @@
             setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none'), 2500);
         }
 
+        // ORDEM DOS BANNERS (1º aparece primeiro no site)
+        async function salvarOrdemBanners() {
+            const results = await Promise.all(bannersData.map((b, idx) => {
+                b.position = idx + 1;
+                return supabaseClient.from('banners').update({ position: idx + 1 }).eq('id', b.id);
+            }));
+            if (results.some(r => r.error)) {
+                console.error(results.find(r => r.error).error);
+                alert("Não foi possível salvar a nova ordem dos banners.");
+                await carregarDadosDoSupabase();
+                renderAdminLists();
+                return;
+            }
+            showNotification("Ordem dos banners salva!");
+        }
+
+        function moverBanner(id, delta) {
+            const from = bannersData.findIndex(b => b.id === id);
+            const to = from + delta;
+            if (from < 0 || to < 0 || to >= bannersData.length) return;
+            const [moved] = bannersData.splice(from, 1);
+            bannersData.splice(to, 0, moved);
+            renderAdminLists();
+            salvarOrdemBanners();
+        }
+
         // DRAG AND DROP
         let draggedId = null;
         let draggedType = null;
@@ -1940,6 +1973,7 @@
                             const [moved] = arr.splice(from, 1);
                             arr.splice(to, 0, moved);
                             renderAdminLists();
+                            if (draggedType === 'banner') salvarOrdemBanners();
                         }
                     }
                 });
