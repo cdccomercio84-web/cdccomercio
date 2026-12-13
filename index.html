@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CDC Comércio Online - Mais produtos. Mais praticidade.</title>
     <meta name="description" content="CDC Comércio Online: limpeza, bijuterias, informática, peças para veículos, bebidas e livros com entrega para todo o Brasil pelos Correios.">
     <meta name="robots" content="index, follow">
@@ -19,7 +19,7 @@
     <link rel="icon" type="image/jpeg" href="imagem comercio online.jpeg">
     
     <!-- CSS do site (Tailwind já compilado; ver tailwind.config.js) -->
-    <link rel="stylesheet" href="assets/site.css?v=1">
+    <link rel="stylesheet" href="assets/site.css?v=2">
 
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -111,7 +111,7 @@
                     <img src="imagem comercio online.jpeg" alt="CDC Comércio Online" class="h-9 sm:h-11 w-auto object-contain rounded-lg">
                     <div>
                         <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-none text-white">CDC COMÉRCIO</h1>
-                        <span class="text-[9px] sm:text-xs text-blue-200 font-semibold tracking-widest uppercase block">ONLINE LTDA</span>
+                        <span class="text-[10px] sm:text-xs text-blue-200 font-semibold tracking-widest uppercase block">ONLINE LTDA</span>
                     </div>
                 </div>
 
@@ -120,7 +120,7 @@
                     <input type="text" id="searchInput" oninput="handleSearch()" placeholder="O que você precisa hoje?" 
                            class="w-full pl-10 pr-10 py-2 rounded-full text-gray-800 text-xs focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white placeholder-gray-400">
                     <i class="fas fa-search absolute left-3.5 top-2.5 text-gray-400"></i>
-                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-2 text-gray-400 hover:text-gray-600">
+                    <button id="clearSearchBtn" onclick="clearSearch()" aria-label="Limpar busca" class="hidden absolute right-3 top-2 text-gray-500 hover:text-gray-700">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -131,7 +131,7 @@
                     <!-- User Account Quick Link (Área do Comprador) -->
                     <button type="button" id="userAccountBtn" class="flex flex-col sm:flex-row items-center text-xs text-left gap-0.5 sm:gap-2 cursor-pointer hover:opacity-80 bg-blue-900/60 px-2.5 py-1.5 sm:px-3 rounded-xl border border-blue-800 active:scale-95" onclick="openCustomerArea()" aria-label="Área do Comprador: acompanhe seu pedido">
                         <i class="fas fa-box-open text-lg sm:text-xl text-emerald-400"></i>
-                        <span class="sm:hidden text-[9px] font-semibold text-white leading-none">Pedidos</span>
+                        <span class="sm:hidden text-[10px] font-semibold text-white leading-none">Pedidos</span>
                         <div class="hidden sm:block">
                             <span class="block text-gray-300">Acompanhe seu pedido</span>
                             <span class="font-semibold text-white">Área do Comprador</span>
@@ -219,7 +219,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-[10px] md:text-xs text-navy-900 leading-tight whitespace-nowrap">Tudo em Um Só Lugar</h4>
-                                <p class="hidden md:block text-[9px] text-gray-500 mt-0.5">Multicategorias completas</p>
+                                <p class="hidden md:block text-[10px] text-gray-500 mt-0.5">Multicategorias completas</p>
                             </div>
                         </div>
 
@@ -229,7 +229,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-[10px] md:text-xs text-navy-900 leading-tight whitespace-nowrap">Compre de Onde Estiver</h4>
-                                <p class="hidden md:block text-[9px] text-gray-500 mt-0.5">Sem barreiras físicas</p>
+                                <p class="hidden md:block text-[10px] text-gray-500 mt-0.5">Sem barreiras físicas</p>
                             </div>
                         </div>
 
@@ -239,7 +239,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-[10px] md:text-xs text-navy-900 leading-tight whitespace-nowrap">Atendimento Próximo</h4>
-                                <p class="hidden md:block text-[9px] text-gray-500 mt-0.5">Suporte humanizado no Zap</p>
+                                <p class="hidden md:block text-[10px] text-gray-500 mt-0.5">Suporte humanizado no Zap</p>
                             </div>
                         </div>
 
@@ -249,7 +249,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-[10px] md:text-xs text-navy-900 leading-tight whitespace-nowrap">Logística Facilitada</h4>
-                                <p class="hidden md:block text-[9px] text-gray-500 mt-0.5">Correios, Motoboy e +</p>
+                                <p class="hidden md:block text-[10px] text-gray-500 mt-0.5">Correios, Motoboy e +</p>
                             </div>
                         </div>
                     </div>
@@ -353,7 +353,7 @@
                     <div id="pdThumbs" class="flex sm:flex-col gap-2 order-2 sm:order-1 flex-wrap"></div>
 
                     <div class="flex-1 order-1 sm:order-2 bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm aspect-square flex items-center justify-center p-2">
-                        <img id="pdMainImg" src="" class="w-full h-full object-contain">
+                        <img id="pdMainImg" src="" alt="Foto do produto" class="w-full h-full object-contain">
                     </div>
                 </div>
 
@@ -374,7 +374,7 @@
                         <!-- Injected via JS -->
                     </h1>
 
-                    <div class="flex items-center gap-2 text-xs text-gray-400">
+                    <div class="flex items-center gap-2 text-xs text-gray-500">
                         <div class="flex text-yellow-400 text-xs" id="pdStarRating">
                             <!-- Injetado dinamicamente via JS -->
                         </div>
@@ -382,7 +382,7 @@
                     </div>
 
                     <div class="pt-2 border-t border-gray-100">
-                        <span id="pdOriginalPrice" class="line-through text-gray-400 text-xs font-medium block">
+                        <span id="pdOriginalPrice" class="line-through text-gray-500 text-xs font-medium block">
                             R$ 109,00
                         </span>
                         
@@ -555,7 +555,7 @@
                         <i class="fas fa-shopping-basket text-emerald-400 text-base"></i>
                         <h3 class="font-bold text-xs sm:text-sm">Seu Carrinho</h3>
                     </div>
-                    <button onclick="toggleCartModal(false)" class="text-gray-300 hover:text-white p-1">
+                    <button onclick="toggleCartModal(false)" class="text-gray-300 hover:text-white p-1" aria-label="Fechar carrinho">
                         <i class="fas fa-times text-base"></i>
                     </button>
                 </div>
@@ -572,24 +572,24 @@
                             <i class="fas fa-map-marker-alt text-red-500 mr-1"></i> Endereço de Entrega:
                         </label>
                         <div class="flex gap-2">
-                            <input type="text" id="cepInput" onblur="buscarCEP()" placeholder="CEP (Ex: 72870-000) *" maxlength="9" class="w-2/3 border border-gray-300 rounded px-2 py-1.5 text-xs focus:ring-1 focus:ring-cdcHeader focus:outline-none">
+                            <input type="text" id="cepInput" onblur="buscarCEP()" placeholder="CEP (Ex: 72870-000) *" maxlength="9" inputmode="numeric" autocomplete="postal-code" aria-label="CEP de entrega" required class="w-2/3 border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs focus:ring-1 focus:ring-cdcHeader focus:outline-none">
                             <button onclick="calculateFreight()" class="w-1/3 bg-cdcHeader text-white px-2 py-1.5 rounded text-[11px] font-bold hover:bg-cdcDark transition">
                                 Calcular
                             </button>
                         </div>
-                        <span id="freightMsg" class="text-[9px] text-gray-500 block"> Digite seu CEP para calcular o frete.</span>
+                        <span id="freightMsg" class="text-[10px] text-gray-500 block"> Digite seu CEP para calcular o frete.</span>
                         <div id="shippingOptions" class="space-y-1"></div>
                         
                         <div id="addressFields" class="hidden space-y-2 pt-2 border-t border-gray-100">
-                            <input type="text" id="ruaInput" placeholder="Rua / Avenida *" class="w-full border border-gray-300 rounded px-2 py-1.5 text-xs focus:outline-none">
+                            <label class="w-full block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">Rua / Avenida *</span><input type="text" id="ruaInput" placeholder="Rua / Avenida *" autocomplete="address-line1" required class="w-full border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-cdcHeader"></label>
                             <div class="flex gap-2">
-                                <input type="text" id="numeroInput" placeholder="Número *" class="w-1/3 border border-gray-300 rounded px-2 py-1.5 text-xs focus:outline-none">
-                                <input type="text" id="complementoInput" placeholder="Complemento (Opcional)" class="w-2/3 border border-gray-300 rounded px-2 py-1.5 text-xs focus:outline-none">
+                                <label class="w-1/3 block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">Número *</span><input type="text" id="numeroInput" placeholder="Número *" autocomplete="off" required class="w-full border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-cdcHeader"></label>
+                                <label class="w-2/3 block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">Complemento</span><input type="text" id="complementoInput" placeholder="Complemento (Opcional)" autocomplete="address-line2" class="w-full border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-cdcHeader"></label>
                             </div>
-                            <input type="text" id="bairroInput" placeholder="Bairro *" class="w-full border border-gray-300 rounded px-2 py-1.5 text-xs focus:outline-none">
+                            <label class="w-full block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">Bairro *</span><input type="text" id="bairroInput" placeholder="Bairro *" autocomplete="off" required class="w-full border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-cdcHeader"></label>
                             <div class="flex gap-2">
-                                <input type="text" id="cidadeInput" placeholder="Cidade *" readonly class="w-2/3 border border-gray-300 bg-gray-50 rounded px-2 py-1.5 text-xs focus:outline-none">
-                                <input type="text" id="ufInput" placeholder="UF *" readonly class="w-1/3 border border-gray-300 bg-gray-50 rounded px-2 py-1.5 text-xs focus:outline-none">
+                                <label class="w-2/3 block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">Cidade (pelo CEP)</span><input type="text" id="cidadeInput" placeholder="Cidade *" readonly autocomplete="address-level2" class="w-full border border-gray-300 bg-gray-50 rounded px-2 py-1.5 text-base sm:text-xs focus:outline-none"></label>
+                                <label class="w-1/3 block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">UF (pelo CEP)</span><input type="text" id="ufInput" placeholder="UF *" readonly autocomplete="address-level1" class="w-full border border-gray-300 bg-gray-50 rounded px-2 py-1.5 text-base sm:text-xs focus:outline-none"></label>
                             </div>
                         </div>
                     </div>
@@ -607,21 +607,21 @@
                     <!-- CAMPOS DE IDENTIFICAÇÃO DO CLIENTE (EXIGIDOS PELO ASAAS) -->
                     <div id="asaasCustomerFields" class="space-y-2 pt-1 border-t border-gray-200">
                         <span class="text-[10px] font-bold text-gray-500 block uppercase">Dados para cobrança:</span>
-                        <input type="text" id="checkoutName" placeholder="Nome Completo *" class="w-full border border-gray-300 rounded px-2 py-1.5 text-xs">
-                        <input type="text" id="checkoutCpf" placeholder="CPF ou CNPJ (apenas números) *" class="w-full border border-gray-300 rounded px-2 py-1.5 text-xs">
+                        <label class="block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">Nome completo *</span><input type="text" id="checkoutName" placeholder="Nome Completo *" autocomplete="name" required class="w-full border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs"></label>
+                        <label class="block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">CPF ou CNPJ * (apenas números)</span><input type="text" id="checkoutCpf" placeholder="CPF ou CNPJ (apenas números) *" inputmode="numeric" autocomplete="off" required class="w-full border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs"></label>
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="email" id="checkoutEmail" placeholder="E-mail" class="w-full border border-gray-300 rounded px-2 py-1.5 text-xs">
-                            <input type="tel" id="checkoutPhone" placeholder="WhatsApp / Telefone" class="w-full border border-gray-300 rounded px-2 py-1.5 text-xs">
+                            <label class="block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">E-mail</span><input type="email" id="checkoutEmail" placeholder="E-mail" autocomplete="email" class="w-full border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs"></label>
+                            <label class="block"><span class="block text-[10px] font-semibold text-gray-600 mb-0.5">WhatsApp / Telefone</span><input type="tel" id="checkoutPhone" placeholder="WhatsApp / Telefone" autocomplete="tel" class="w-full border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs"></label>
                         </div>
                     </div>
 
                     <div class="bg-white p-2.5 rounded-lg border border-gray-200 text-xs space-y-1.5">
                         <label class="font-semibold text-gray-700 block"><i class="fas fa-ticket-alt text-emerald-600 mr-1"></i> Cupom de desconto:</label>
                         <div class="flex gap-2">
-                            <input type="text" id="couponInput" maxlength="30" placeholder="Digite o cupom" class="w-2/3 border border-gray-300 rounded px-2 py-1.5 text-xs uppercase focus:outline-none">
+                            <input type="text" id="couponInput" maxlength="30" placeholder="Digite o cupom" aria-label="Cupom de desconto" autocomplete="off" class="w-2/3 border border-gray-300 rounded px-2 py-1.5 text-base sm:text-xs uppercase focus:outline-none focus:ring-1 focus:ring-cdcHeader">
                             <button type="button" onclick="applyCoupon()" class="w-1/3 bg-emerald-600 text-white px-2 py-1.5 rounded text-[11px] font-bold hover:bg-emerald-700 transition">Aplicar</button>
                         </div>
-                        <span id="couponMsg" class="text-[9px] text-gray-500 block"></span>
+                        <span id="couponMsg" class="text-[10px] text-gray-500 block"></span>
                     </div>
 
                     <div class="space-y-0.5 pt-1 border-t border-gray-200">
@@ -643,6 +643,7 @@
                         </div>
                     </div>
 
+                    <p class="text-[10px] text-gray-600 text-center leading-snug">Ao finalizar, você concorda com os <a href="javascript:void(0)" onclick="toggleCartModal(false); openInfoPage('termos-de-uso')" class="underline text-blue-800">Termos de Uso</a> e a <a href="javascript:void(0)" onclick="toggleCartModal(false); openInfoPage('politica-privacidade')" class="underline text-blue-800">Política de Privacidade</a>, e tem 7 dias para desistir da compra (<a href="javascript:void(0)" onclick="toggleCartModal(false); openInfoPage('politica-troca')" class="underline text-blue-800">trocas e devolução</a>).</p>
                     <button onclick="finishCheckout()" id="checkoutSubmitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-xs active:scale-95">
                         <i class="fas fa-qrcode"></i> Pagar via PIX no Asaas
                     </button>
@@ -656,7 +657,7 @@
         <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closePixModal()"></div>
         <div class="flex items-center justify-center min-h-screen p-3">
             <div class="relative bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl z-10 space-y-4 text-center">
-                <button onclick="closePixModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800">
+                <button onclick="closePixModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800" aria-label="Fechar">
                     <i class="fas fa-times text-lg"></i>
                 </button>
 
@@ -682,7 +683,7 @@
                     </button>
                 </div>
 
-                <p class="text-[10px] text-gray-400">Após o pagamento, a confirmação é processada automaticamente pelo sistema.</p>
+                <p class="text-[10px] text-gray-500">Após o pagamento, a confirmação é processada automaticamente pelo sistema.</p>
             </div>
         </div>
     </div>
@@ -694,7 +695,7 @@
             <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-blue-100 z-10 space-y-4">
                 
                 <!-- Botão Fechar -->
-                <button onclick="closePartnerModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 flex items-center justify-center transition">
+                <button onclick="closePartnerModal()" aria-label="Fechar" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 flex items-center justify-center transition">
                     <i class="fas fa-times text-sm"></i>
                 </button>
 
@@ -783,8 +784,9 @@
                     Transformando a experiência de compra presencial em um ambiente digital prático, seguro e humanizado.
                 </p>
                 <div class="text-gray-400 space-y-0.5 text-[11px] pt-1">
+                    <p>CDC Comércio Online é uma marca de <strong>KALEL DISTRIBUIDORA E MATERIAIS DE LIMPEZA LTDA</strong></p>
                     <p><strong>CNPJ:</strong> 62.024.645/0001-11</p>
-                    <p>CDC COMERCIO ONLINE LTDA</p>
+                    <p>Rua 105, Quadra 158, Lote 16 – Jardim Céu Azul – Valparaíso de Goiás/GO – CEP 72871-105</p>
                 </div>
             </div>
 
@@ -795,13 +797,13 @@
                         <li>
                             <button type="button" onclick="openPartnerModal('cdc-contabilidade')" class="hover:text-amber-300 font-medium text-left transition flex items-center gap-1.5">
                                 <span>CDC Contabilidade</span>
-                                <i class="fas fa-arrow-up-right-from-square text-[9px] opacity-70"></i>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-70"></i>
                             </button>
                         </li>
                         <li>
                             <button type="button" onclick="openPartnerModal('av-tech')" class="hover:text-amber-300 font-medium text-left transition flex items-center gap-1.5">
                                 <span>AV TECH</span>
-                                <i class="fas fa-arrow-up-right-from-square text-[9px] opacity-70"></i>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] opacity-70"></i>
                             </button>
                         </li>
                     </ul>
@@ -843,7 +845,7 @@
                 <div class="space-y-2">
                     <h4 class="font-extrabold text-xs text-[#5294E2] uppercase tracking-wider">ATENDIMENTO</h4>
                     <div class="text-gray-200 space-y-1.5 text-[11px]">
-                        <p class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-red-400"></i> Rua 105 Lote 16 – Céu Azul – Valparaíso-GO</p>
+                        <p class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-red-400"></i> Rua 105, Qd. 158, Lt. 16 – Jardim Céu Azul – Valparaíso de Goiás/GO – CEP 72871-105</p>
                         <p class="flex items-center gap-2"><i class="fab fa-whatsapp text-emerald-400"></i> (61) 99582-9201</p>
                         <p class="flex items-center gap-2"><i class="far fa-envelope text-blue-300"></i> cdccomercioonline@gmail.com</p>
                         <p class="flex items-center gap-2"><i class="fab fa-instagram text-pink-400"></i> @cdccomercioonline</p>
@@ -852,7 +854,7 @@
             </div>
 
             <div class="pt-4 border-t border-blue-900/30 text-center text-gray-500 text-[10px]">
-                <p>© 2026 CDC COMERCIO ONLINE LTDA. Todos os direitos reservados.</p>
+                <p>© 2026 CDC Comércio Online · KALEL DISTRIBUIDORA E MATERIAIS DE LIMPEZA LTDA · CNPJ 62.024.645/0001-11. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
@@ -869,7 +871,7 @@
             return (oldP > cur && cur > 0) ? Math.round((1 - cur / oldP) * 100) : 0;
         }
         function oldPriceHTML(p, cls) {
-            return discountPercent(p) > 0 ? `<span class="${cls} line-through text-gray-400 font-medium">R$ ${Number(p.originalPrice).toFixed(2).replace('.', ',')}</span>` : '';
+            return discountPercent(p) > 0 ? `<span class="${cls} line-through text-gray-500 font-medium">R$ ${Number(p.originalPrice).toFixed(2).replace('.', ',')}</span>` : '';
         }
         function safeCode(v) { return String(v ?? '').replace(/[^A-Za-z0-9]/g, '').slice(0, 30); }
 
@@ -986,7 +988,7 @@
                             <li><strong>Empresa:</strong> CDC Comércio Online</li>
                             <li><strong>E-mail:</strong> cdccomercioonline@gmail.com</li>
                             <li><strong>WhatsApp / telefone:</strong> (61) 99582-9201</li>
-                            <li><strong>Endereço:</strong> Rua 105 Lote 16 – Céu Azul – Valparaíso-GO</li>
+                            <li><strong>Endereço:</strong> Rua 105, Quadra 158, Lote 16 – Jardim Céu Azul – Valparaíso de Goiás/GO – CEP 72871-105</li>
                         </ul>
                     </div>
 
@@ -1033,12 +1035,12 @@
             `,
             'politica-privacidade': `
                 <h1 class="text-xl font-black text-navy-900 mb-1">Política de Privacidade</h1>
-                <p class="text-[11px] text-gray-500 mb-3">Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD). Última atualização: novembro de 2026.</p>
+                <p class="text-[11px] text-gray-500 mb-3">Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD). Última atualização: dezembro de 2026.</p>
 
                 <div class="space-y-4 text-xs sm:text-sm">
                     <div>
                         <h2 class="font-bold text-navy-900 text-sm mb-1">1. Quem somos</h2>
-                        <p>A CDC Comércio Online (“CDC”, “nós”) é a loja virtual responsável por este site (cdccomercio.com.br) e atua como <strong>controladora</strong> dos dados pessoais tratados nas compras e no atendimento realizados por aqui.</p>
+                        <p>A CDC Comércio Online (“CDC”, “nós”) é a loja virtual de <strong>KALEL DISTRIBUIDORA E MATERIAIS DE LIMPEZA LTDA</strong>, CNPJ 62.024.645/0001-11, com sede na Rua 105, Quadra 158, Lote 16, Jardim Céu Azul, Valparaíso de Goiás/GO, CEP 72871-105. Ela é a responsável por este site (cdccomercio.com.br) e atua como <strong>controladora</strong> dos dados pessoais tratados nas compras e no atendimento realizados por aqui.</p>
                     </div>
 
                     <div>
@@ -1070,6 +1072,7 @@
                         <p>Compartilhamos apenas o necessário para a compra acontecer:</p>
                         <ul class="list-disc pl-4 space-y-1 mt-1">
                             <li><strong>Asaas</strong> — processamento de pagamentos (PIX, boleto e cartão).</li>
+                            <li><strong>SuperFrete</strong> — cálculo do frete, emissão das etiquetas de envio e rastreamento (nome, endereço, e-mail e itens do pedido).</li>
                             <li><strong>Correios</strong> e/ou entregadores — transporte e entrega (nome, endereço e telefone).</li>
                             <li><strong>Supabase</strong> — hospedagem do banco de dados e da infraestrutura do site.</li>
                             <li><strong>Serviço de envio de e-mails</strong> — para as mensagens de acompanhamento do pedido.</li>
@@ -1096,7 +1099,13 @@
 
                     <div>
                         <h2 class="font-bold text-navy-900 text-sm mb-1">8. Cookies e armazenamento local</h2>
-                        <p>Usamos o armazenamento do seu navegador para lembrar o conteúdo do carrinho. Não usamos cookies de publicidade. Você pode limpar esses dados a qualquer momento nas configurações do navegador.</p>
+                        <p>Não usamos cookies de publicidade nem ferramentas de análise ou rastreamento de visitantes. Usamos apenas o armazenamento do seu próprio navegador para:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                            <li>lembrar os produtos do seu carrinho;</li>
+                            <li>guardar uma cópia do catálogo, para a loja abrir mais rápido na próxima visita.</li>
+                        </ul>
+                        <p class="mt-2">Esses dados ficam só no seu aparelho e não identificam você. Você pode apagá-los a qualquer momento nas configurações do navegador.</p>
+                        <p class="mt-2">Para exibir o site, seu navegador também carrega fontes (Google Fonts), ícones (Font Awesome, via cdnjs) e bibliotecas técnicas (jsDelivr). Esses serviços recebem dados técnicos da conexão, como o endereço IP e o tipo de navegador, conforme as políticas de privacidade deles.</p>
                     </div>
 
                     <div>
@@ -1117,7 +1126,7 @@
             `,
             'termos-de-uso': `
                 <h1 class="text-xl font-black text-navy-900 mb-1">Termos de Uso</h1>
-                <p class="text-[11px] text-gray-500 mb-3">Última atualização: novembro de 2026.</p>
+                <p class="text-[11px] text-gray-500 mb-3">Última atualização: dezembro de 2026.</p>
 
                 <div class="space-y-4 text-xs sm:text-sm">
                     <div>
@@ -1318,6 +1327,16 @@
         let draggedType = null;
         let isStorefrontOrderManual = false;
 
+        // Banner só aparece entre a data de início e a data de fim escolhidas no painel
+        function todayLocalISO() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function bannerIsLive(b) {
+            const t = todayLocalISO();
+            return (!b.startDate || String(b.startDate) <= t) && (!b.endDate || String(b.endDate) >= t);
+        }
+
         // Vitrine: mostra na hora o que ficou guardado da última visita e atualiza com UMA consulta ao banco
         const STOREFRONT_CACHE_KEY = 'cdc_storefront_v1';
         let storefrontSignature = '';
@@ -1333,7 +1352,7 @@
             applyFiltersAndSearch();
             if (fresh) syncCartWithCatalog();
             if (!window.__routed) { window.__routed = true; routeFromLocation(); }
-            bannersData = Array.isArray(d.banners) ? d.banners : [];
+            bannersData = (Array.isArray(d.banners) ? d.banners : []).filter(bannerIsLive);
             renderBannersSlider();
             startBannerRotation();
         }
@@ -1382,7 +1401,7 @@
                 .order('id', { ascending: true });
 
             if (bans) {
-                bannersData = bans;
+                bannersData = bans.filter(bannerIsLive);
                 renderBannersSlider();
                 startBannerRotation();
             } else {
@@ -1501,7 +1520,7 @@
             section.classList.remove('hidden');
 
             container.innerHTML = bannersData.map((b, idx) => `
-                <div class="banner-slide ${idx === 0 ? 'active' : ''} w-full h-full cursor-pointer overflow-hidden" onclick="${b.link}">
+                <div class="banner-slide ${idx === 0 ? 'active' : ''} w-full h-full cursor-pointer overflow-hidden" role="link" tabindex="0" aria-label="Banner ${idx + 1}" onclick="${b.link}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
                     <img src="${esc(b.image)}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60">
                     <img src="${esc(b.image)}" alt="Banner ${idx + 1}" class="relative w-full h-full object-contain">
                 </div>
@@ -1659,7 +1678,7 @@
                     <div class="relative overflow-hidden bg-gray-50 aspect-square cursor-pointer" onclick="navigateToProduct(${p.id})">
                         <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${isSoldOut(p) ? 'opacity-50 grayscale' : ''}">
                         ${isSoldOut(p) ? `<span class="absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto w-max bg-red-600 text-white text-[11px] font-black px-3 py-1 rounded shadow uppercase tracking-wider">Esgotado</span>` : ''}
-                        ${p.badge ? `<span class="absolute top-1.5 left-1.5 bg-cdcHeader text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow">${p.badge}</span>` : ''}
+                        ${p.badge ? `<span class="absolute top-1.5 left-1.5 bg-cdcHeader text-white text-[10px] font-bold px-1.5 py-0.5 rounded shadow">${p.badge}</span>` : ''}
                         ${p.freeShipping ? `<span class="absolute top-1.5 right-1.5 bg-emerald-600 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow uppercase">Frete Grátis</span>` : ''}
                         ${discountPercent(p) > 0 ? `<span class="absolute bottom-1.5 left-1.5 bg-orange-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded shadow">-${discountPercent(p)}% OFF</span>` : ''}
                     </div>
@@ -1669,7 +1688,7 @@
                             <div class="flex items-center text-yellow-400 text-[10px] gap-0.5 mb-0.5">
                                 <i class="fas fa-star"></i>
                                 <span class="font-bold text-gray-700">${p.rating > 0 ? p.rating : 'N/A'}</span>
-                                <span class="text-gray-400 text-[9px]">(${p.reviews})</span>
+                                <span class="text-gray-500 text-[10px]">(${p.reviews})</span>
                             </div>
                             <h4 onclick="navigateToProduct(${p.id})" class="font-bold text-xs text-navy-900 line-clamp-2 hover:text-blue-600 cursor-pointer transition leading-tight">
                                 ${p.name}
@@ -1681,9 +1700,9 @@
                                 <span class="text-sm sm:text-base font-black text-navy-900">R$ ${p.price.toFixed(2).replace('.', ',')}</span>
                                 ${oldPriceHTML(p, 'text-[10px]')}
                             </div>
-                            <p class="text-[9px] ${isSoldOut(p) ? 'text-red-600 font-bold' : 'text-emerald-600 font-medium'} flex items-center">
+                            <p class="text-[10px] ${isSoldOut(p) ? 'text-red-600 font-bold' : 'text-emerald-600 font-medium'} flex items-center">
                                 ${isSoldOut(p) ? 'Esgotado' : `Estoque (${p.stock} un.)`}
-                                ${p.category === 'livros' ? `<span class="ml-1 text-[9px] font-bold ${p.condition === 'usado' ? 'text-amber-600' : 'text-blue-600'}"> • ${p.condition === 'usado' ? 'Usado' : 'Novo'}</span>` : ''}
+                                ${p.category === 'livros' ? `<span class="ml-1 text-[10px] font-bold ${p.condition === 'usado' ? 'text-amber-600' : 'text-blue-600'}"> • ${p.condition === 'usado' ? 'Usado' : 'Novo'}</span>` : ''}
                             </p>
                             
                             <button onclick="navigateToProduct(${p.id})" class="w-full mt-2 bg-cdcHeader hover:bg-cdcDark text-white text-[11px] font-bold py-1.5 px-2 rounded-xl transition flex items-center justify-center gap-1 shadow active:scale-95">
@@ -1708,12 +1727,12 @@
 
             if (error) {
                 console.error("Erro ao carregar comentários:", error);
-                container.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">Erro ao carregar avaliações.</p>`;
+                container.innerHTML = `<p class="text-xs text-gray-500 text-center py-4">Erro ao carregar avaliações.</p>`;
                 return;
             }
 
             if (!comments || comments.length === 0) {
-                container.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">Ainda não há avaliações para este produto.</p>`;
+                container.innerHTML = `<p class="text-xs text-gray-500 text-center py-4">Ainda não há avaliações para este produto.</p>`;
                 return;
             }
 
@@ -1721,7 +1740,7 @@
                 <div class="p-2.5 bg-white rounded-xl border border-gray-200 shadow-sm space-y-1 text-xs">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-navy-900">${esc(c.author)}</span>
-                        <span class="text-[9px] text-gray-400">${new Date(c.created_at).toLocaleDateString('pt-BR')}</span>
+                        <span class="text-[10px] text-gray-500">${new Date(c.created_at).toLocaleDateString('pt-BR')}</span>
                     </div>
                     <div class="flex text-yellow-400 text-[10px] mb-1">
                         ${renderStarsHTML(Number(c.rating) || 0)}
@@ -1792,10 +1811,10 @@
             container.innerHTML = list.map(p => `
                 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm p-2 flex flex-col justify-between">
                     <div class="aspect-square bg-gray-50 rounded-lg overflow-hidden cursor-pointer" onclick="navigateToProduct(${p.id})">
-                        <img src="${p.image}" class="w-full h-full object-cover">
+                        <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover">
                     </div>
                     <h5 class="font-bold text-[11px] text-navy-900 line-clamp-1 mt-1">${p.name}</h5>
-                    <div class="flex items-baseline gap-1"><span class="text-xs font-black text-navy-900">R$ ${p.price.toFixed(2).replace('.', ',')}</span>${oldPriceHTML(p, 'text-[9px]')}</div>
+                    <div class="flex items-baseline gap-1"><span class="text-xs font-black text-navy-900">R$ ${p.price.toFixed(2).replace('.', ',')}</span>${oldPriceHTML(p, 'text-[10px]')}</div>
                     <button onclick="navigateToProduct(${p.id})" class="mt-1 bg-cdcHeader text-white text-[10px] font-bold py-1 rounded-lg">Ver</button>
                 </div>
             `).join('');
@@ -1985,7 +2004,7 @@
 
                             <div>
                                 <span class="font-semibold text-gray-700 block mb-1">Itens do Pedido:</span>
-                                ${itemsHtml || '<span class="text-[11px] text-gray-400">Itens não detalhados</span>'}
+                                ${itemsHtml || '<span class="text-[11px] text-gray-500">Itens não detalhados</span>'}
                             </div>
                             <div class="pt-2 border-t border-gray-100 flex justify-between items-center text-[11px]">
                                 <span class="text-gray-500">Data: ${new Date(order.created_at).toLocaleDateString('pt-BR')}</span>
@@ -2309,11 +2328,11 @@
 
             const cartList = document.getElementById('cartItemsList');
             if (cart.length === 0) {
-                cartList.innerHTML = `<div class="py-8 text-center text-gray-400 text-xs"><p>Seu carrinho está vazio</p></div>`;
+                cartList.innerHTML = `<div class="py-8 text-center text-gray-500 text-xs"><p>Seu carrinho está vazio</p></div>`;
             } else {
                 cartList.innerHTML = cart.map((item, idx) => `
                     <div class="flex items-center gap-2.5 p-2 bg-gray-50 rounded-xl border border-gray-200">
-                        <img src="${esc(item.image)}" class="w-10 h-10 object-cover rounded-lg">
+                        <img src="${esc(item.image)}" alt="${esc(item.name)}" class="w-10 h-10 object-cover rounded-lg">
                         <div class="flex-grow">
                             <h5 class="text-xs font-bold text-navy-900 line-clamp-1">${esc(item.name)}</h5>
                             ${item.variant ? `<span class="block text-[10px] text-gray-500">${esc(item.variant)}</span>` : ''}
@@ -2378,7 +2397,7 @@
             msg.innerText = calculatedFreight === 0
                 ? '✅ Frete Grátis aplicado ao seu carrinho!'
                 : `✅ Frete: R$ ${calculatedFreight.toFixed(2).replace('.', ',')}${opt.days ? ' • entrega em até ' + opt.days + ' dia(s) úteis' : ''}`;
-            msg.className = "text-[9px] text-emerald-600 font-semibold mt-1 block";
+            msg.className = "text-[10px] text-emerald-600 font-semibold mt-1 block";
         }
 
         function renderShippingOptions() {
@@ -2408,14 +2427,14 @@
 
             if (cep.length < 8) {
                 msg.innerText = "❌ CEP inválido.";
-                msg.className = "text-[9px] text-red-500 mt-1 block";
+                msg.className = "text-[10px] text-red-500 mt-1 block";
                 isFreightCalculated = false;
                 return;
             }
             if (cart.length === 0) return;
 
             msg.innerText = "Calculando frete...";
-            msg.className = "text-[9px] text-gray-500 mt-1 block";
+            msg.className = "text-[10px] text-gray-500 mt-1 block";
 
             let options = null;
             try {
@@ -2455,7 +2474,7 @@
         function setCouponMsg(text, ok) {
             const el = document.getElementById('couponMsg');
             el.innerText = text;
-            el.className = `text-[9px] block ${ok ? 'text-emerald-600 font-semibold' : 'text-red-500'}`;
+            el.className = `text-[10px] block ${ok ? 'text-emerald-600 font-semibold' : 'text-red-500'}`;
         }
 
         async function validateCoupon(code) {
@@ -2498,7 +2517,7 @@
             const main = document.getElementById('pdMainImg');
             const box = document.getElementById('pdThumbs');
             main.src = imgs[0] || '';
-            box.innerHTML = imgs.map((u, i) => `<div class="pd-thumb w-14 h-14 border-2 ${i === 0 ? 'border-emerald-500' : 'border-gray-200'} rounded-lg overflow-hidden cursor-pointer shadow-sm" data-i="${i}"><img src="${esc(u)}" class="w-full h-full object-cover"></div>`).join('');
+            box.innerHTML = imgs.map((u, i) => `<div class="pd-thumb w-14 h-14 border-2 ${i === 0 ? 'border-emerald-500' : 'border-gray-200'} rounded-lg overflow-hidden cursor-pointer shadow-sm" data-i="${i}"><img src="${esc(u)}" alt="Foto ${i + 1} do produto" class="w-full h-full object-cover"></div>`).join('');
             box.querySelectorAll('.pd-thumb').forEach(el => el.addEventListener('click', () => {
                 main.src = imgs[Number(el.dataset.i)];
                 box.querySelectorAll('.pd-thumb').forEach(t => {

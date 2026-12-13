@@ -7,7 +7,7 @@
     
     <!-- Tailwind CSS -->
     <!-- CSS do site (Tailwind já compilado; ver tailwind.config.js) -->
-    <link rel="stylesheet" href="assets/site.css?v=1">
+    <link rel="stylesheet" href="assets/site.css?v=2">
 
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1371,7 +1371,7 @@
                         <img src="${esc(b.image)}" class="w-16 h-10 object-cover rounded shadow-sm flex-shrink-0">
                         <div class="flex-grow min-w-0 space-y-1">
                             <div>${displayTarget}</div>
-                            <span class="text-[9px] text-gray-500 block">${formatDateBR(b.startDate)} até ${formatDateBR(b.endDate)}</span>
+                            <span class="text-[10px] text-gray-500 block">${formatDateBR(b.startDate)} até ${formatDateBR(b.endDate)} ${bannerStatusBadge(b)}</span>
                         </div>
                         <div class="flex items-center gap-1 sm:gap-2 pr-1 sm:pr-2" onclick="event.stopPropagation()">
                             <div class="flex flex-col">
@@ -2013,6 +2013,15 @@
             document.getElementById('toastMessage').innerText = msg;
             toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
             setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none'), 2500);
+        }
+
+        // Situação do banner pelas datas (o site só mostra os que estão "No ar")
+        function bannerStatusBadge(b) {
+            const d = new Date();
+            const t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            if (b.endDate && String(b.endDate) < t) return '<span class="ml-1 px-1.5 py-0.5 rounded bg-gray-200 text-gray-700 text-[10px] font-bold">EXPIRADO · não aparece</span>';
+            if (b.startDate && String(b.startDate) > t) return '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">AGENDADO</span>';
+            return '<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">NO AR</span>';
         }
 
         // ORDEM DOS BANNERS (1º aparece primeiro no site)
