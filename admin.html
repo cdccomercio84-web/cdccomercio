@@ -7,7 +7,7 @@
     
     <!-- Tailwind CSS -->
     <!-- CSS do site (Tailwind já compilado; ver tailwind.config.js) -->
-    <link rel="stylesheet" href="assets/site.css?v=2">
+    <link rel="stylesheet" href="assets/site.css?v=3">
 
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,6 +25,17 @@
         .draggable-item { transition: transform 0.2s, box-shadow 0.2s; }
         .draggable-item.dragging { opacity: 0.5; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
         .drag-over { border-top: 2px solid #3b82f6 !important; }
+        /* Menu do painel no celular: barra fina só com ícones, que abre por cima do conteúdo */
+        @media (max-width: 767px) {
+            #adminSidebar { position: fixed; left: 0; top: var(--admin-header-h, 64px); bottom: 0; width: 3.75rem; padding: .5rem .375rem; z-index: 35; overflow-y: auto; border-radius: 0 1rem 1rem 0; border-left: 0; transition: width .2s ease; }
+            #adminSidebar .nav-label { display: none; }
+            #adminSidebar .admin-tab-btn, #adminNavToggle { justify-content: center; padding: .7rem 0; }
+            #adminSidebar .admin-tab-btn i { font-size: 1rem; }
+            #adminSidebar.nav-open { width: 15.5rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+            #adminSidebar.nav-open .nav-label { display: inline; }
+            #adminSidebar.nav-open .admin-tab-btn, #adminSidebar.nav-open #adminNavToggle { justify-content: flex-start; padding: .7rem .75rem; }
+            #adminMain { padding-left: 4.25rem; }
+        }
     </style>
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col antialiased">
@@ -92,42 +103,46 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                 
                 <!-- MENU LATERAL (ESQUERDA) -->
-                <div class="md:col-span-3 bg-white border border-gray-200 rounded-2xl p-4 shadow-sm space-y-2 sticky top-20">
-                    <h3 class="font-extrabold text-navy-900 text-xs mb-3 border-b pb-2 uppercase tracking-wider text-gray-400">Navegação</h3>
-                    <button onclick="switchAdminTab('resumo')" id="tabBtnResumo" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-chart-line text-sm"></i> Resumo da Loja
+                <div id="adminNavBackdrop" class="hidden fixed inset-0 bg-black/40 z-30" onclick="toggleAdminNav(false)"></div>
+                <nav id="adminSidebar" aria-label="Navegação do painel" class="md:col-span-3 bg-white border border-gray-200 rounded-2xl p-4 shadow-sm space-y-2 md:sticky md:top-20">
+                    <button type="button" id="adminNavToggle" onclick="toggleAdminNav()" aria-expanded="false" aria-controls="adminSidebar" title="Abrir menu" class="md:hidden w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-gray-700 hover:bg-gray-100 border-b">
+                        <i class="fas fa-bars text-base"></i><span class="nav-label text-xs font-extrabold uppercase tracking-wider">Navegação</span>
                     </button>
-                    <button onclick="switchAdminTab('banners')" id="tabBtnBanners" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 bg-cdcHeader text-white">
-                        <i class="fas fa-images text-sm"></i> Gerenciar Banners
+                    <h3 class="hidden md:block font-extrabold text-navy-900 text-xs mb-3 border-b pb-2 uppercase tracking-wider text-gray-500">Navegação</h3>
+                    <button title="Resumo da Loja" aria-label="Resumo da Loja" onclick="switchAdminTab('resumo')" id="tabBtnResumo" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-chart-line text-sm"></i> <span class="nav-label">Resumo da Loja</span>
                     </button>
-                    <button onclick="switchAdminTab('produtos')" id="tabBtnProdutos" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-box-open text-sm"></i> Cadastrar e Produtos
+                    <button title="Gerenciar Banners" aria-label="Gerenciar Banners" onclick="switchAdminTab('banners')" id="tabBtnBanners" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 bg-cdcHeader text-white">
+                        <i class="fas fa-images text-sm"></i> <span class="nav-label">Gerenciar Banners</span>
                     </button>
-                    <button onclick="switchAdminTab('pedidos')" id="tabBtnPedidos" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-truck text-sm"></i> Pedidos e Rastreio
+                    <button title="Cadastrar e Produtos" aria-label="Cadastrar e Produtos" onclick="switchAdminTab('produtos')" id="tabBtnProdutos" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-box-open text-sm"></i> <span class="nav-label">Cadastrar e Produtos</span>
                     </button>
-                    <button onclick="switchAdminTab('avaliacoes')" id="tabBtnAvaliacoes" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-comments text-sm"></i> Avaliações
+                    <button title="Pedidos e Rastreio" aria-label="Pedidos e Rastreio" onclick="switchAdminTab('pedidos')" id="tabBtnPedidos" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-truck text-sm"></i> <span class="nav-label">Pedidos e Rastreio</span>
                     </button>
-                    <button onclick="switchAdminTab('cupons')" id="tabBtnCupons" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-ticket-alt text-sm"></i> Cupons de Desconto
+                    <button title="Avaliações" aria-label="Avaliações" onclick="switchAdminTab('avaliacoes')" id="tabBtnAvaliacoes" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-comments text-sm"></i> <span class="nav-label">Avaliações</span>
                     </button>
-                    <button onclick="switchAdminTab('config')" id="tabBtnConfig" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-cog text-sm"></i> Configurações de Frete
+                    <button title="Cupons de Desconto" aria-label="Cupons de Desconto" onclick="switchAdminTab('cupons')" id="tabBtnCupons" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-ticket-alt text-sm"></i> <span class="nav-label">Cupons de Desconto</span>
                     </button>
-                    <button onclick="switchAdminTab('categorias')" id="tabBtnCategorias" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-tags text-sm"></i> Categorias
+                    <button title="Configurações de Frete" aria-label="Configurações de Frete" onclick="switchAdminTab('config')" id="tabBtnConfig" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-cog text-sm"></i> <span class="nav-label">Configurações de Frete</span>
                     </button>
-                    <button onclick="switchAdminTab('admins')" id="tabBtnAdmins" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-user-shield text-sm"></i> Administradores
+                    <button title="Categorias" aria-label="Categorias" onclick="switchAdminTab('categorias')" id="tabBtnCategorias" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-tags text-sm"></i> <span class="nav-label">Categorias</span>
                     </button>
-                    <button onclick="switchAdminTab('historico')" id="tabBtnHistorico" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
-                        <i class="fas fa-history text-sm"></i> Histórico de Alterações
+                    <button title="Administradores" aria-label="Administradores" onclick="switchAdminTab('admins')" id="tabBtnAdmins" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-user-shield text-sm"></i> <span class="nav-label">Administradores</span>
                     </button>
-                </div>
+                    <button title="Histórico de Alterações" aria-label="Histórico de Alterações" onclick="switchAdminTab('historico')" id="tabBtnHistorico" class="admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100">
+                        <i class="fas fa-history text-sm"></i> <span class="nav-label">Histórico de Alterações</span>
+                    </button>
+                </nav>
 
                 <!-- CONTEÚDO PRINCIPAL (DIREITA) -->
-                <div class="md:col-span-9 space-y-6">
+                <div id="adminMain" class="md:col-span-9 space-y-6 min-w-0">
                     
                     <!-- SEÇÃO: RESUMO -->
                     <div id="adminSectionResumo" class="space-y-6 hidden">
@@ -813,7 +828,27 @@
         const TAB_CLS_OFF = "admin-tab-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2.5 text-gray-700 hover:bg-gray-100";
         const tabId = t => t.charAt(0).toUpperCase() + t.slice(1);
 
+        function toggleAdminNav(force) {
+            const nav = document.getElementById('adminSidebar');
+            if (!nav) return;
+            const open = typeof force === 'boolean' ? force : !nav.classList.contains('nav-open');
+            nav.classList.toggle('nav-open', open);
+            document.getElementById('adminNavBackdrop').classList.toggle('hidden', !open);
+            const t = document.getElementById('adminNavToggle');
+            t.setAttribute('aria-expanded', String(open));
+            t.title = open ? 'Fechar menu' : 'Abrir menu';
+        }
+        function syncAdminHeaderHeight() {
+            const h = document.querySelector('header');
+            if (h) document.documentElement.style.setProperty('--admin-header-h', h.offsetHeight + 'px');
+        }
+        window.addEventListener('resize', syncAdminHeaderHeight);
+        window.addEventListener('load', syncAdminHeaderHeight);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleAdminNav(false); });
+
         function switchAdminTab(tabName) {
+            toggleAdminNav(false);
+            if (window.innerWidth < 768) window.scrollTo({ top: 0, behavior: 'smooth' });
             ADMIN_TABS.forEach(t => {
                 const sec = document.getElementById('adminSection' + tabId(t));
                 const btn = document.getElementById('tabBtn' + tabId(t));
