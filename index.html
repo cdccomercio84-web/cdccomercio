@@ -1381,6 +1381,7 @@
             const { data: prods, error: errProds } = await supabaseClient
                 .from('products')
                 .select('*')
+                .eq('active', true)
                 .order('id', { ascending: false });
 
             if (prods) {
