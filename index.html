@@ -18,35 +18,20 @@
 
     <link rel="icon" type="image/jpeg" href="imagem comercio online.jpeg">
     
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cdcDark: '#081329',      /* Top bar / Footer escuro */
-                        cdcHeader: '#0F2B5C',    /* Header azul azul-marinho */
-                        cdcCardBg: '#F8FAFC',    /* Fundo dos cards na Home */
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- CSS do site (Tailwind já compilado; ver tailwind.config.js) -->
+    <link rel="stylesheet" href="assets/site.css?v=1">
 
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://ufbxxfyhllndprwjctuk.supabase.co" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- SUPABASE SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 
     <style>
         body { font-family: 'Inter', sans-serif; }
@@ -1210,7 +1195,14 @@
         async function loadCategories() {
             try {
                 const { data, error } = await supabaseClient.from('categories').select('*').eq('active', true).order('position', { ascending: true }).order('name', { ascending: true });
-                if (error || !data || data.length === 0) return;
+                if (error) return;
+                applyCategories(data);
+            } catch (e) { console.error('categorias:', e); }
+        }
+
+        function applyCategories(data) {
+            try {
+                if (!Array.isArray(data) || data.length === 0) return;
                 categoriesData = data;
                 const iconOk = (v) => /^fa-[a-z0-9-]+$/.test(v || '') ? v : 'fa-tag';
                 const colorOk = (v) => /^text-[a-z0-9-]+$/.test(v || '') ? v : 'text-blue-300';
@@ -1326,7 +1318,46 @@
         let draggedType = null;
         let isStorefrontOrderManual = false;
 
+        // Vitrine: mostra na hora o que ficou guardado da última visita e atualiza com UMA consulta ao banco
+        const STOREFRONT_CACHE_KEY = 'cdc_storefront_v1';
+        let storefrontSignature = '';
+
+        function renderStorefront(d, fresh) {
+            const sig = JSON.stringify(d);
+            if (sig === storefrontSignature) { if (fresh) syncCartWithCatalog(); return; }
+            storefrontSignature = sig;
+            applyCategories(d.categories);
+            productsData = Array.isArray(d.products) ? d.products : [];
+            productsData.forEach(p => { p.rating = Number(p.rating) || 0; p.reviews = Number(p.reviews) || 0; });
+            populateProductDropdowns();
+            applyFiltersAndSearch();
+            if (fresh) syncCartWithCatalog();
+            if (!window.__routed) { window.__routed = true; routeFromLocation(); }
+            bannersData = Array.isArray(d.banners) ? d.banners : [];
+            renderBannersSlider();
+            startBannerRotation();
+        }
+
         async function carregarDadosDoSupabase() {
+            try {
+                const cached = JSON.parse(localStorage.getItem(STOREFRONT_CACHE_KEY) || 'null');
+                if (cached && cached.products) renderStorefront(cached, false);
+            } catch (_) { /* cache indisponível */ }
+
+            try {
+                const { data, error } = await supabaseClient.rpc('storefront_data');
+                if (error || !data || !Array.isArray(data.products)) throw error || new Error('resposta vazia');
+                renderStorefront(data, true);
+                try { localStorage.setItem(STOREFRONT_CACHE_KEY, JSON.stringify(data)); } catch (_) { /* sem espaço */ }
+                return;
+            } catch (e) {
+                console.error('storefront_data:', e);
+            }
+            await carregarDadosDoSupabaseLegado();
+        }
+
+        // Caminho antigo, usado só se a consulta única falhar
+        async function carregarDadosDoSupabaseLegado() {
             await loadCategories();
             const { data: prods, error: errProds } = await supabaseClient
                 .from('products')
@@ -1335,9 +1366,7 @@
 
             if (prods) {
                 productsData = prods;
-                for (let p of productsData) {
-                    await recalculateProductRatingFromSupabase(p);
-                }
+                await Promise.all(productsData.map(p => recalculateProductRatingFromSupabase(p)));
                 populateProductDropdowns();
                 applyFiltersAndSearch();
                 syncCartWithCatalog();
